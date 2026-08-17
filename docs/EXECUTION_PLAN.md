@@ -1,4 +1,9 @@
-# Execution plan — github-issue-pr-agent
+# Execution plan — github-issue-pr-agent (historical record)
+
+> **Archived reference — absorbed lineage.** This is an engineering log for the
+> preserved demo, not an active implementation plan. New SDK work, test gates, and
+> pull requests follow [AgentTrace's canonical contribution workflow](https://github.com/FishRaposo/agenttrace/blob/main/CONTRIBUTING.md#pr-process).
+> The historical module mapping is recorded in [LINEAGE.md](LINEAGE.md).
 
 How this project went from a ~60% MVP skeleton to a fully implemented, tested, and
 documented showcase, and how to verify it. This is the engineering log + runbook.
@@ -86,7 +91,7 @@ A safe, offline-first GitHub issue-to-PR agent that:
 # 1. venv
 python -m venv .venv
 
-# 2. install
+# 2. historical reproduction install (not the canonical AgentTrace install path)
 .venv/Scripts/python -m pip install -e "../shared-core[dev,docparse]" numpy
 .venv/Scripts/python -m pip install -e ".[dev]" celery alembic
 

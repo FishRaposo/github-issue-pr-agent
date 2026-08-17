@@ -1,6 +1,14 @@
 # AGENTS.md — github-issue-pr-agent
 
-## What This Is
+## Status and what this is
+
+**Archived reference — absorbed lineage.** This public repository preserves the
+original safe issue-to-draft-PR demonstration and Git history. Do not use it as the
+starting point for new implementation work, and do not archive or delete the remote
+as part of documentation maintenance. The canonical issue/PR process for active SDK
+work is [AgentTrace's SDK contribution and PR workflow](https://github.com/FishRaposo/agenttrace/blob/main/CONTRIBUTING.md#pr-process).
+Read [`docs/LINEAGE.md`](docs/LINEAGE.md) before reusing a historical pattern; its
+module mapping is a provenance record, not a claim of file-for-file code transfer.
 
 An autonomous agent that reads a GitHub issue, generates an implementation plan,
 edits code in a sandboxed copy of a target repo under strict safety boundaries,
@@ -11,7 +19,7 @@ OpenAI/Anthropic, PostgreSQL, Celery). Built on `shared-core` v1.3.0.
 ## Commands
 
 ```bash
-make install      # pip install -e ../shared-core[dev,docparse] + this project ([dev])
+make install      # historical reproduction only; needs a compatible sibling shared-core checkout
 make dev          # python -m issue_pr_agent.main (FastAPI on :8000)
 make test         # pytest (full suite; ~5 min — subprocess pytest runs)
 make lint         # ruff check src/issue_pr_agent tests examples alembic
@@ -82,11 +90,15 @@ See `docs/security.md` for secrets, tool/file boundaries, and prompt-injection.
 applies the fix, and the failing test flips to passing — the before/after the demo
 and `test_agent.py` verify.
 
-## Tests
+## Historical tests
 
 `tests/` — unit (every module), integration (e2e on demo_repo), API (every
 endpoint, success + error), worker, safety guards, golden planner output. All run
-with NO network / DB / keys. `MockDatabase` (SQLite) exercises the DB store.
+with NO network / DB / keys once the legacy dependencies are installed.
+`MockDatabase` (SQLite) exercises the DB store. These tests validate the preserved
+demo, not AgentTrace's active SDK contract; follow the
+[AgentTrace SDK test workflow](https://github.com/FishRaposo/agenttrace/blob/main/CONTRIBUTING.md#testing)
+for new work.
 
 ## Tech / Containers
 

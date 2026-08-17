@@ -4,7 +4,17 @@
 ![FastAPI](https://img.shields.io/badge/FastAPI-0.100+-009688?logo=fastapi&logoColor=white)
 ![GitHub API](https://img.shields.io/badge/GitHub_API-v3-181717?logo=github&logoColor=white)
 
-> An autonomous agent that reads a GitHub issue, plans a fix, edits code in a sandbox under strict safety guards, runs the test suite, and — only after human approval — opens a **draft** pull request.
+> **Archived reference — absorbed lineage.** This public repository preserves the
+> original safe issue-to-draft-PR demonstration and its Git history. It is not the
+> canonical implementation or starting point for new work. For active SDK work,
+> issues, and pull requests, use the
+> [AgentTrace SDK contribution and PR workflow](https://github.com/FishRaposo/agenttrace/blob/main/CONTRIBUTING.md#pr-process).
+> See [the lineage and mapping record](docs/LINEAGE.md) before reusing any pattern
+> from this repository.
+
+> Historical summary: an autonomous agent that reads a GitHub issue, plans a fix,
+> edits code in a sandbox under strict safety guards, runs the test suite, and —
+> only after human approval — opens a **draft** pull request.
 
 ## Why
 
@@ -75,10 +85,18 @@ pending → planned → awaiting_approval → approved → completed
 | Test verification | `pytest` in a subprocess |
 | Config / logging / errors / health | `shared_core` (`BaseAppConfig`, `setup_logging`, `application_error_handler`, `check_health`) |
 
-## Setup
+## Historical setup and verification
+
+This repository is retained for inspection and historical reproduction, not as a
+standalone installation target. Its `shared-core` setup is **not canonical** and is
+kept only so the original demo can be reproduced in a compatible local checkout.
+New AgentTrace SDK development should follow the
+[canonical AgentTrace SDK installation path](https://github.com/FishRaposo/agenttrace#installation-and-development)
+and its [contribution and PR workflow](https://github.com/FishRaposo/agenttrace/blob/main/CONTRIBUTING.md#pr-process).
 
 ```bash
-# 1. Create a virtualenv and install shared-core + this project
+# Historical reproduction only: create a compatible sibling shared-core checkout
+# and install this preserved project.
 python -m venv .venv
 .venv/Scripts/python -m pip install -e "../shared-core[dev,docparse]" numpy
 .venv/Scripts/python -m pip install -e ".[dev]" celery alembic
@@ -145,7 +163,7 @@ curl -X POST localhost:8000/issues/101/approve
 .venv/Scripts/python -m pytest -q
 ```
 
-Coverage spans every core module (planner, editor, git ops, test runner, store, sandbox, GitHub client, db probe), the end-to-end pipeline on `demo_repo`, every API endpoint (success + error), the Celery task (no broker), the safety guards (allowlist / blocklist / traversal / no-main / approval gate), and golden cases for the deterministic planner output. Nothing requires the network, a database, or API keys.
+Coverage spans every core module (planner, editor, git ops, test runner, store, sandbox, GitHub client, db probe), the end-to-end pipeline on `demo_repo`, every API endpoint (success + error), the Celery task (no broker), the safety guards (allowlist / blocklist / traversal / no-main / approval gate), and golden cases for the deterministic planner output. Nothing requires the network, a database, or API keys once the historical dependencies above are available. These tests verify the preserved demonstration; they are not the canonical AgentTrace SDK test contract. For active SDK verification, use the [AgentTrace test workflow](https://github.com/FishRaposo/agenttrace/blob/main/CONTRIBUTING.md#testing).
 
 > Note: several tests spawn a real `pytest` subprocess against the sandbox, so the full suite takes a few minutes.
 

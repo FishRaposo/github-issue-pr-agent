@@ -1,4 +1,10 @@
-# Architecture — github-issue-pr-agent
+# Architecture — github-issue-pr-agent (historical reference)
+
+> **Archived reference — absorbed lineage.** This document describes the preserved
+> demonstration only. New SDK issue/PR work belongs to the
+> [AgentTrace contribution workflow](https://github.com/FishRaposo/agenttrace/blob/main/CONTRIBUTING.md#pr-process).
+> See [LINEAGE.md](LINEAGE.md) for the explicit module-to-AgentTrace mapping and
+> its non-transfer caveat.
 
 This document describes the components, data flow, persistence model, and the
 offline-first / real-when-keyed strategy of the agent.
