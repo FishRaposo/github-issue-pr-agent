@@ -6,7 +6,7 @@
 original safe issue-to-draft-PR demonstration and Git history. Do not use it as the
 starting point for new implementation work, and do not archive or delete the remote
 as part of documentation maintenance. The canonical issue/PR process for active SDK
-work is [AgentTrace's SDK contribution and PR workflow](https://github.com/FishRaposo/agenttrace/blob/main/CONTRIBUTING.md#pr-process).
+work is [AgentTrace's SDK issue/PR surface](https://github.com/FishRaposo/agenttrace/tree/main/sdk).
 Read [`docs/LINEAGE.md`](docs/LINEAGE.md) before reusing a historical pattern; its
 module mapping is a provenance record, not a claim of file-for-file code transfer.
 
@@ -97,7 +97,7 @@ endpoint, success + error), worker, safety guards, golden planner output. All ru
 with NO network / DB / keys once the legacy dependencies are installed.
 `MockDatabase` (SQLite) exercises the DB store. These tests validate the preserved
 demo, not AgentTrace's active SDK contract; follow the
-[AgentTrace SDK test workflow](https://github.com/FishRaposo/agenttrace/blob/main/CONTRIBUTING.md#testing)
+[AgentTrace SDK issue/PR surface](https://github.com/FishRaposo/agenttrace/tree/main/sdk)
 for new work.
 
 ## Tech / Containers
@@ -105,9 +105,10 @@ for new work.
 FastAPI, Celery, SQLAlchemy + Alembic, httpx. Docker compose: `pgagent_postgres`
 (pgvector:pg16, :5432), `pgagent_redis` (redis:7, :6379).
 
-## When to Update This AGENTS.md
+## When to Update This Historical AGENTS.md
 
-- New modules under `src/issue_pr_agent/`, new endpoints, or new safety guards.
-- Changes to the allowlist/blocklist or approval flow.
-- Schema changes (add an Alembic revision under `alembic/versions/`).
-- New `shared_core` modules adopted, or the pinned version changes.
+Update this file only when maintaining the archived-reference record: its status,
+provenance, historical reproduction instructions, or a correction to the preserved
+module inventory. Do not add active features, endpoints, safety guards, schemas, or
+`shared_core` dependencies here; new issue/PR SDK work belongs in AgentTrace's
+[`sdk/`](https://github.com/FishRaposo/agenttrace/tree/main/sdk) surface.

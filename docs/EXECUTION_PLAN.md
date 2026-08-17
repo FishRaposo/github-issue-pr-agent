@@ -2,7 +2,7 @@
 
 > **Archived reference — absorbed lineage.** This is an engineering log for the
 > preserved demo, not an active implementation plan. New SDK work, test gates, and
-> pull requests follow [AgentTrace's canonical contribution workflow](https://github.com/FishRaposo/agenttrace/blob/main/CONTRIBUTING.md#pr-process).
+> pull requests follow the [AgentTrace SDK issue/PR surface](https://github.com/FishRaposo/agenttrace/tree/main/sdk).
 > The historical module mapping is recorded in [LINEAGE.md](LINEAGE.md).
 
 How this project went from a ~60% MVP skeleton to a fully implemented, tested, and

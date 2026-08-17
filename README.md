@@ -8,7 +8,7 @@
 > original safe issue-to-draft-PR demonstration and its Git history. It is not the
 > canonical implementation or starting point for new work. For active SDK work,
 > issues, and pull requests, use the
-> [AgentTrace SDK contribution and PR workflow](https://github.com/FishRaposo/agenttrace/blob/main/CONTRIBUTING.md#pr-process).
+> [AgentTrace SDK issue/PR surface](https://github.com/FishRaposo/agenttrace/tree/main/sdk).
 > See [the lineage and mapping record](docs/LINEAGE.md) before reusing any pattern
 > from this repository.
 
@@ -92,7 +92,7 @@ standalone installation target. Its `shared-core` setup is **not canonical** and
 kept only so the original demo can be reproduced in a compatible local checkout.
 New AgentTrace SDK development should follow the
 [canonical AgentTrace SDK installation path](https://github.com/FishRaposo/agenttrace#installation-and-development)
-and its [contribution and PR workflow](https://github.com/FishRaposo/agenttrace/blob/main/CONTRIBUTING.md#pr-process).
+and its [SDK issue/PR surface](https://github.com/FishRaposo/agenttrace/tree/main/sdk).
 
 ```bash
 # Historical reproduction only: create a compatible sibling shared-core checkout
@@ -163,7 +163,7 @@ curl -X POST localhost:8000/issues/101/approve
 .venv/Scripts/python -m pytest -q
 ```
 
-Coverage spans every core module (planner, editor, git ops, test runner, store, sandbox, GitHub client, db probe), the end-to-end pipeline on `demo_repo`, every API endpoint (success + error), the Celery task (no broker), the safety guards (allowlist / blocklist / traversal / no-main / approval gate), and golden cases for the deterministic planner output. Nothing requires the network, a database, or API keys once the historical dependencies above are available. These tests verify the preserved demonstration; they are not the canonical AgentTrace SDK test contract. For active SDK verification, use the [AgentTrace test workflow](https://github.com/FishRaposo/agenttrace/blob/main/CONTRIBUTING.md#testing).
+Coverage spans every core module (planner, editor, git ops, test runner, store, sandbox, GitHub client, db probe), the end-to-end pipeline on `demo_repo`, every API endpoint (success + error), the Celery task (no broker), the safety guards (allowlist / blocklist / traversal / no-main / approval gate), and golden cases for the deterministic planner output. Nothing requires the network, a database, or API keys once the historical dependencies above are available. These tests verify the preserved demonstration; they are not the canonical AgentTrace SDK test contract. For active SDK verification, use the [AgentTrace SDK issue/PR surface](https://github.com/FishRaposo/agenttrace/tree/main/sdk).
 
 > Note: several tests spawn a real `pytest` subprocess against the sandbox, so the full suite takes a few minutes.
 

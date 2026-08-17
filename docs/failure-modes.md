@@ -1,5 +1,10 @@
 # Failure modes — github-issue-pr-agent
 
+> **Historical failure-mode record — archived reference.** The mitigations below
+> describe the preserved `01a2404` showcase baseline. Active issue/PR SDK work is
+> tracked through the [AgentTrace SDK surface](https://github.com/FishRaposo/agenttrace/tree/main/sdk);
+> consult [LINEAGE.md](LINEAGE.md) before transferring a pattern.
+
 Anticipated failure modes, how they are detected, how the current build mitigates
 them, and what remains future work.
 

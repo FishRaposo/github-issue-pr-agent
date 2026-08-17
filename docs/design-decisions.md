@@ -1,5 +1,10 @@
 # Design decisions — github-issue-pr-agent
 
+> **Historical decision record — archived reference.** These decisions describe the
+> `01a2404` showcase baseline, not current AgentTrace implementation direction. See
+> [LINEAGE.md](LINEAGE.md) for the selected additive
+> `agenttrace.issue_pr` mapping and the stable AgentTrace SDK entry point.
+
 Key technical choices and their trade-offs. Each is an *intentional* decision in
 service of the project's thesis: a coding agent whose autonomy is bounded,
 auditable, and reversible.

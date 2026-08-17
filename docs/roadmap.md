@@ -1,5 +1,10 @@
 # Roadmap — github-issue-pr-agent
 
+> **Historical roadmap — archived reference.** This is the unexecuted roadmap for
+> the preserved `01a2404` showcase baseline, not a current delivery plan. New
+> issue/PR SDK work belongs to the [AgentTrace SDK surface](https://github.com/FishRaposo/agenttrace/tree/main/sdk);
+> see [LINEAGE.md](LINEAGE.md) for the selected additive mapping.
+
 ## Shipped (current build)
 
 - **Safe pipeline end-to-end**: fetch issue → plan → branch → edit → commit → test →

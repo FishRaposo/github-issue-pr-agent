@@ -5,39 +5,48 @@
 > inspected. It is not an active implementation target. Do not archive, delete, or
 > otherwise change the remote as part of this status.
 
-The canonical destination for active SDK work is
-[FishRaposo/agenttrace](https://github.com/FishRaposo/agenttrace), specifically its
-[standalone SDK](https://github.com/FishRaposo/agenttrace/tree/main/sdk). New issues,
-branches, tests, pull requests, and review follow the
-[AgentTrace SDK contribution and PR workflow](https://github.com/FishRaposo/agenttrace/blob/main/CONTRIBUTING.md#pr-process),
-not this repository's preserved API or `Makefile` commands.
+The canonical active surface is the
+[AgentTrace SDK](https://github.com/FishRaposo/agenttrace/tree/main/sdk). Its
+selected additive issue-to-draft-PR package is `sdk/agenttrace/issue_pr/`; package
+documentation can be added at that target without changing this historical record.
+New issue/PR work belongs there, not in this repository's preserved API or
+`Makefile` commands.
+
+## Source baseline and license provenance
+
+- **Source baseline:** `01a2404` (`chore: showcase review — lint clean, 95 tests
+  pass, docs verified`). The historical runtime described here is that baseline;
+  this documentation-only lineage work does not alter it.
+- **License:** the preserved source remains [MIT licensed](../LICENSE), with the
+  notice `Copyright (c) 2026 Operator Systems`. The mapping records provenance and
+  selected concepts; it does not transfer ownership or remove the notice.
 
 ## Scope of the mapping
 
-This is a provenance and operating-pattern mapping, **not** a file-for-file port
-claim. The source modules below remain in this historical repository unchanged;
-their original issue-edit-PR runtime is not part of the AgentTrace SDK. The mapped
-AgentTrace surface is the active location for the corresponding observable workflow
-or engineering responsibility. Where no direct SDK equivalent exists, the table says
-so rather than implying an unverified transfer.
+This is a provenance and selected-additive-surface mapping, **not** a claim that the
+entire historical service was copied wholesale. The target package retains the
+bounded issue/PR contracts and safety workflow below. Its SDK boundary deliberately
+does **not** port the legacy FastAPI API, Celery worker, PostgreSQL/Alembic store,
+`shared_core` application configuration/error handler, or live GitHub and LLM
+provider clients. Those are providers/server integrations, not SDK workflow
+contracts.
 
-| Historical module | Historical responsibility | Canonical AgentTrace surface or process | Provenance note |
+| Historical module | Historical responsibility | Selected `agenttrace.issue_pr` surface | Provenance note |
 | --- | --- | --- | --- |
-| `agent.py` | Orchestrates a bounded issue-to-PR run and approval state. | [`sdk/agenttrace/tracer.py`](https://github.com/FishRaposo/agenttrace/blob/main/sdk/agenttrace/tracer.py) | `Tracer` owns active workflow run/span lifecycle and correlation; it does not execute issues or open PRs. |
-| `planner.py` | Turns untrusted issue text into a structured plan. | [`sdk/agenttrace/wrappers/decision_wrapper.py`](https://github.com/FishRaposo/agenttrace/blob/main/sdk/agenttrace/wrappers/decision_wrapper.py) | The active SDK records decision inputs and outcomes as spans; it is observability, not a replacement planner. |
-| `editor.py` | Applies allowlisted, contained sandbox edits. | [`sdk/agenttrace/wrappers/tool_wrapper.py`](https://github.com/FishRaposo/agenttrace/blob/main/sdk/agenttrace/wrappers/tool_wrapper.py) | AgentTrace traces tool activity. It does not inherit this repository's editor, path allowlist, or sandbox policy. |
-| `git_ops.py` | Creates feature branches and refuses protected-branch writes or merges. | [AgentTrace PR process](https://github.com/FishRaposo/agenttrace/blob/main/CONTRIBUTING.md#pr-process) | Git policy has no SDK runtime analogue; active branch and PR practice is the documented AgentTrace contribution process. |
-| `test_runner.py` | Runs the preserved demo's `pytest` subprocess. | [AgentTrace testing workflow](https://github.com/FishRaposo/agenttrace/blob/main/CONTRIBUTING.md#testing) | Active SDK validation uses AgentTrace's declared SDK/server test gates, not this runner. |
-| `audit.py` | Thin shim for the historical audit trail. | [`sdk/agenttrace/tracer.py`](https://github.com/FishRaposo/agenttrace/blob/main/sdk/agenttrace/tracer.py) and [`sdk/agenttrace/span.py`](https://github.com/FishRaposo/agenttrace/blob/main/sdk/agenttrace/span.py) | `Tracer.add_event` and spans record active workflow events and outcomes. |
-| `store.py` | Stores historical runs and append-only audit entries. | [`sdk/agenttrace/exporters/`](https://github.com/FishRaposo/agenttrace/tree/main/sdk/agenttrace/exporters) | SDK exporters carry run/span records to JSONL or the collector; server persistence remains outside the standalone SDK boundary. |
-| `github.py` | Reads issues and creates draft PRs through GitHub clients. | [AgentTrace PR process](https://github.com/FishRaposo/agenttrace/blob/main/CONTRIBUTING.md#pr-process) | There is deliberately no GitHub issue/PR client in the SDK. Active repository operations use the contribution process, while SDK transport is through exporters. |
-| `config.py` | Configures legacy GitHub mode, sandbox paths, and approval behavior. | [`sdk/agenttrace/tracer.py`](https://github.com/FishRaposo/agenttrace/blob/main/sdk/agenttrace/tracer.py) and [SDK guide](https://github.com/FishRaposo/agenttrace/blob/main/docs/SDK.md) | No `AppConfig` port is claimed. Active SDK configuration is local tracer/exporter setup; server settings stay in AgentTrace's server layer. |
-| `errors.py` | Re-exports the legacy shared-core application error handler. | [`sdk/agenttrace/span.py`](https://github.com/FishRaposo/agenttrace/blob/main/sdk/agenttrace/span.py) and [SDK guide](https://github.com/FishRaposo/agenttrace/blob/main/docs/SDK.md) | No shared error-handler transfer is claimed. Active SDK failures are recorded on spans and exporter errors are handled at the SDK boundary. |
+| `agent.py` | Orchestrates a bounded issue-to-PR run and approval state. | `IssuePRWorkflow` | Retains the deterministic workflow and human-approval boundary; it does not expose the historical FastAPI/Celery API. |
+| `planner.py` | Turns untrusted issue text into a structured plan. | `PlanProvider`, `DeterministicPlanProvider`, `FixPlan` | Planning is an injected protocol with a deterministic implementation; live LLM provider integration is not ported. |
+| `editor.py` | Applies allowlisted, contained sandbox edits. | `SafeEditor`, `Edit` | Retains containment, blocked-path, and exact-edit checks without the old service layer. |
+| `git_ops.py` | Creates feature branches and refuses protected-branch writes or merges. | `GuardedGit` | Retains protected-branch refusal and disabled merge behavior through a small git boundary. |
+| `test_runner.py` | Runs the preserved demo's `pytest` subprocess. | `SubprocessExecutor`, `TestExecutor`, `TestResult` | Retains argv-only execution, `shell=False`, timeout, and typed result reporting. |
+| `audit.py` | Thin shim for the historical audit trail. | `AuditTrail`, `AuditEvent`, `AgentTraceAuditSink` | Retains ordered, redacted events and makes them observable through AgentTrace tracing. |
+| `store.py` | Stores historical runs and append-only audit entries. | `WorkflowRun`, `WorkflowStatus`, `AuditTrail` serialization | The SDK supplies serializable workflow/audit state; database persistence and the old store backends are deliberately not ported. |
+| `github.py` | Reads issues and creates draft PRs through GitHub clients. | `IssueSource`, `DraftPullRequestSink`, `StaticIssueSource`, `RecordingDraftPullRequestSink`, `DraftPullRequest` | Retains provider-neutral contracts and deterministic fakes; a live GitHub client is deliberately not ported. |
+| `config.py` | Configures legacy GitHub mode, sandbox paths, and approval behavior. | `IssuePRWorkflow` constructor plus protocol injection | The selected SDK composes explicit workspace and protocol dependencies; the global `AppConfig` and service environment policy are not ported. |
+| `errors.py` | Re-exports the legacy shared-core application error handler. | `CommandResult`, `TestResult`, `WorkflowStatus` | The selected SDK reports bounded command/test/workflow outcomes through typed values; the shared application error handler is not ported. |
 
 ## Installation and test boundary
 
 The sibling `shared-core` commands in this repository are retained solely to
 reproduce its original demonstration. They are not a supported standalone install
 path and must not be used as the basis for new work. Install and verify AgentTrace
-through its [canonical installation instructions](https://github.com/FishRaposo/agenttrace#installation-and-development)
-and [test workflow](https://github.com/FishRaposo/agenttrace/blob/main/CONTRIBUTING.md#testing).
+through its [stable SDK entry point](https://github.com/FishRaposo/agenttrace/tree/main/sdk).

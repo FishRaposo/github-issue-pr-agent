@@ -2,7 +2,7 @@
 
 > **Archived reference — absorbed lineage.** This document describes the preserved
 > demonstration only. New SDK issue/PR work belongs to the
-> [AgentTrace contribution workflow](https://github.com/FishRaposo/agenttrace/blob/main/CONTRIBUTING.md#pr-process).
+> [AgentTrace SDK issue/PR surface](https://github.com/FishRaposo/agenttrace/tree/main/sdk).
 > See [LINEAGE.md](LINEAGE.md) for the explicit module-to-AgentTrace mapping and
 > its non-transfer caveat.
 
