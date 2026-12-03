@@ -183,3 +183,6 @@ Coverage spans every core module (planner, editor, git ops, test runner, store, 
 5. **Self-correction loop** — on a failing test run, re-plan and retry within a bounded budget.
 
 See [`docs/`](docs/) for the architecture, design decisions, failure modes, security model, and the execution plan.
+---
+
+Built by [Vinícius Raposo](https://fishraposo.github.io) — more work, and contact for fixed-price engagements.
