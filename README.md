@@ -95,13 +95,13 @@ New AgentTrace SDK development should follow the
 and its [SDK issue/PR surface](https://github.com/FishRaposo/agenttrace/tree/main/sdk).
 
 ```bash
-# Historical reproduction only: create a compatible sibling shared-core checkout
-# and install this preserved project.
+## Historical reproduction only: create a compatible sibling shared-core checkout
+## and install this preserved project.
 python -m venv .venv
 .venv/Scripts/python -m pip install -e "../shared-core[dev,docparse]" numpy
 .venv/Scripts/python -m pip install -e ".[dev]" celery alembic
 
-# 2. (optional) copy env and customise
+## 2. (optional) copy env and customise
 cp .env.example .env
 ```
 
@@ -134,15 +134,15 @@ Run the API instead:
 Then drive it:
 
 ```bash
-# submit (runs synchronously when no broker is configured)
+## submit (runs synchronously when no broker is configured)
 curl -X POST localhost:8000/issues/process -H 'content-type: application/json' \
      -d '{"issue_id":101,"repo":"octocat/demo","sync":true}'
 
-# inspect
+## inspect
 curl localhost:8000/runs
 curl localhost:8000/audit
 
-# approve -> opens the draft PR
+## approve -> opens the draft PR
 curl -X POST localhost:8000/issues/101/approve
 ```
 
