@@ -1,3 +1,9 @@
+> **Archived.** This repository is kept as a historical reference and is no longer maintained.
+> For current work, see the [portfolio](https://fishraposo.github.io).
+> Current successor: **[agenttrace](https://github.com/FishRaposo/agenttrace)**.
+
+---
+
 # github-issue-pr-agent
 
 ![Python](https://img.shields.io/badge/Python-3.10+-3776AB?logo=python&logoColor=white)
